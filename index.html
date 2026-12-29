@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دار الأسد | متجرك الفاخر للتسوق الإلكتروني</title>
+<meta name="description" content="دار الأسد — عطور وساعات وحقائب وإلكترونيات أصلية، شحن سريع ودفع آمن وإرجاع مجاني.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --emerald:#00563f; --emerald2:#007a5c; --emerald-dark:#003b2c;
+  --gold:#c9971c; --gold2:#f2c94c; --gold-soft:#fdf3d7;
+  --ink:#14201b; --muted:#5b6b64; --bg:#f7f8f7; --card:#fff;
+  --red:#e02424; --line:#e6eae8; --radius:16px;
+  --shadow:0 10px 30px rgba(0,60,44,.10); --shadow-lg:0 24px 60px rgba(0,60,44,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Almarai','IBM Plex Sans Arabic',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select{font-family:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-weight:800;line-height:1.35}
+.price{font-weight:800}
+.topbar{background:linear-gradient(90deg,var(--emerald-dark),var(--emerald2),var(--emerald-dark));color:#fff;text-align:center;padding:9px 16px;font-size:14px;font-weight:700}
+.topbar b{color:var(--gold2)}
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 2px 18px rgba(0,60,44,.08)}
+.head{display:flex;align-items:center;gap:22px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex-shrink:0}
+.logo-mark{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--emerald2),var(--emerald-dark));color:var(--gold2);display:grid;place-items:center;font-size:24px;font-weight:800;box-shadow:var(--shadow)}
+.logo-name{font-size:24px;font-weight:800;line-height:1.1}
+.logo-name span{color:var(--gold)}
+.logo-sub{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.4px}
+.search{flex:1;display:flex;background:#eef3f1;border:2px solid transparent;border-radius:999px;overflow:hidden;transition:.2s}
+.search:focus-within{border-color:var(--emerald2);background:#fff}
+.search input{flex:1;border:none;background:none;padding:12px 18px;font-size:15px;outline:none}
+.search button{background:linear-gradient(135deg,var(--emerald2),var(--emerald));color:#fff;padding:0 26px;font-weight:800;font-size:15px}
+.head-actions{display:flex;gap:8px;flex-shrink:0}
+.icon-btn{position:relative;width:48px;height:48px;border-radius:14px;background:#eef3f1;display:grid;place-items:center;font-size:21px;transition:.2s}
+.icon-btn:hover{background:var(--gold-soft)}
+.cart-count{position:absolute;top:-6px;inset-inline-start:-6px;background:var(--red);color:#fff;font-size:12px;font-weight:800;min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+nav.cats{border-top:1px solid var(--line)}
+nav.cats .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:4px;padding-bottom:4px;scrollbar-width:none}
+nav.cats button{white-space:nowrap;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14.5px;color:var(--ink);transition:.2s}
+nav.cats button:hover{background:#eef3f1}
+nav.cats button.active{background:var(--emerald);color:#fff}
+.hero{position:relative;border-radius:24px;overflow:hidden;margin:22px 0;min-height:440px;display:flex;align-items:center;box-shadow:var(--shadow-lg)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(0,43,32,.92) 0%,rgba(0,63,47,.78) 42%,rgba(0,63,47,.15) 75%,transparent 100%)}
+.hero-content{position:relative;z-index:2;color:#fff;padding:52px;max-width:640px}
+.hero-badge{display:inline-block;background:var(--gold2);color:#4a3500;font-weight:800;padding:6px 16px;border-radius:999px;font-size:13.5px;margin-bottom:16px}
+.hero h1{font-size:clamp(32px,5vw,54px);margin-bottom:14px}
+.hero h1 span{color:var(--gold2)}
+.hero p{font-size:17.5px;color:#e8f3ee;margin-bottom:26px;max-width:520px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:999px;font-weight:800;font-size:16px;transition:.2s;text-decoration:none}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3d2c00;box-shadow:0 10px 24px rgba(201,151,28,.4)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{border:2px solid rgba(255,255,255,.7);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.countdown{display:flex;gap:8px;margin-top:26px;align-items:center;font-weight:700}
+.countdown .box{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:6px 12px;text-align:center;min-width:58px}
+.countdown .box b{display:block;font-size:20px;line-height:1.2}
+.countdown .box small{font-size:11px;color:#cfe6da}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 8px}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;gap:12px;align-items:center}
+.trust .ic{font-size:28px}
+.trust b{display:block;font-size:15px}
+.trust small{color:var(--muted);font-size:13px}
+section{padding:34px 0 8px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.sec-head h2{font-size:clamp(23px,3.4vw,32px)}
+.sec-head h2::after{content:"";display:block;width:64px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--gold2),var(--gold));margin-top:8px}
+.sec-head p{color:var(--muted)}
+.cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:center;transition:.25s;cursor:pointer;padding:0}
+.cat-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--gold2)}
+.cat-card img{width:100%;height:118px;object-fit:cover}
+.cat-card span{display:block;padding:12px 6px;font-weight:800;font-size:15px}
+.flash{background:linear-gradient(90deg,#8f1010,var(--red),#f04b2e);color:#fff;border-radius:var(--radius);padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:30px}
+.flash b{font-size:19px}
+.flash .code{background:#fff;color:var(--red);font-weight:800;padding:5px 16px;border-radius:999px;letter-spacing:1px}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.toolbar .count{color:var(--muted);font-weight:700}
+.toolbar select{margin-inline-start:auto;padding:11px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:14.5px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.card-img{position:relative;cursor:pointer}
+.card-img img{width:100%;height:240px;object-fit:cover}
+.badge{position:absolute;top:12px;inset-inline-start:12px;color:#fff;font-weight:800;font-size:12.5px;padding:4px 12px;border-radius:999px}
+.badge.off{background:var(--red)}
+.badge.hot{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3d2c00}
+.badge.new{background:var(--emerald2)}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-cat{font-size:12.5px;color:var(--emerald2);font-weight:800}
+.card-name{font-size:16.5px;font-weight:800;cursor:pointer;line-height:1.5}
+.card-name:hover{color:var(--emerald2)}
+.stars{color:#f5a623;font-size:14px;letter-spacing:1px}
+.stars small{color:var(--muted);letter-spacing:0;font-weight:700}
+.price-row{display:flex;align-items:baseline;gap:9px;margin-top:auto}
+.price-now{font-size:21px;color:var(--emerald)}
+.price-old{color:#9aa7a1;text-decoration:line-through;font-size:14.5px}
+.ship-free{font-size:12.5px;color:var(--emerald2);font-weight:800}
+.add-btn{margin-top:10px;background:linear-gradient(135deg,var(--emerald2),var(--emerald));color:#fff;font-weight:800;font-size:15.5px;padding:13px;border-radius:13px;transition:.2s}
+.add-btn:hover{filter:brightness(1.12)}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted);font-size:17px;font-weight:700}
+.banner{position:relative;border-radius:24px;overflow:hidden;margin-top:40px;min-height:280px;display:flex;align-items:center}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(0,43,32,.9),rgba(0,63,47,.35) 65%,transparent)}
+.banner div{position:relative;z-index:2;color:#fff;padding:40px;max-width:560px}
+.banner h2{font-size:clamp(24px,3.6vw,36px);margin-bottom:10px}
+.banner p{color:#e8f3ee;margin-bottom:20px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.review{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.review p{color:#33423b;margin:10px 0 16px}
+.review .who{display:flex;align-items:center;gap:11px}
+.avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--emerald2),var(--emerald-dark));color:var(--gold2);display:grid;place-items:center;font-weight:800;font-size:18px}
+.review small{color:var(--emerald2);font-weight:800}
+.newsletter{background:linear-gradient(135deg,var(--emerald-dark),var(--emerald2));border-radius:24px;color:#fff;padding:42px;text-align:center;margin:44px 0}
+.newsletter h2{margin-bottom:8px}
+.newsletter p{color:#d7ece2;margin-bottom:22px}
+.newsletter form{display:flex;gap:10px;max-width:520px;margin:0 auto}
+.newsletter input{flex:1;border:none;border-radius:999px;padding:14px 20px;font-size:15px;outline:none}
+footer{background:#0b1f18;color:#c9d8d1;margin-top:20px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;padding:48px 0 30px}
+.foot h3{color:#fff;margin-bottom:14px;font-size:17px}
+.foot a{color:#c9d8d1;text-decoration:none;display:block;padding:4px 0}
+.foot a:hover{color:var(--gold2)}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pay span{background:#fff;color:#123;font-weight:800;font-size:12.5px;padding:5px 13px;border-radius:8px}
+.copy{border-top:1px solid rgba(255,255,255,.12);text-align:center;padding:18px;font-size:13.5px}
+.overlay{position:fixed;inset:0;background:rgba(5,25,19,.55);z-index:80;opacity:0;pointer-events:none;transition:.25s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;inset-inline-end:0;height:100dvh;width:min(430px,94vw);background:#fff;z-index:90;transform:translateX(-110%);transition:.3s;display:flex;flex-direction:column;box-shadow:var(--shadow-lg)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:20px}
+.x{font-size:22px;width:40px;height:40px;border-radius:12px;background:#eef3f1}
+.ship-bar{padding:16px 20px;background:var(--gold-soft);font-size:14px;font-weight:700}
+.ship-bar .track{height:9px;background:#eadfc0;border-radius:99px;margin-top:9px;overflow:hidden}
+.ship-bar .fill{height:100%;background:linear-gradient(90deg,var(--gold2),var(--emerald2));border-radius:99px;transition:.4s}
+.cart-items{flex:1;overflow-y:auto;padding:8px 20px}
+.cart-item{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid var(--line)}
+.cart-item img{width:78px;height:78px;border-radius:14px;object-fit:cover}
+.cart-item h4{font-size:15px;line-height:1.5}
+.qty{display:inline-flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:999px;padding:2px 12px;margin-top:7px;font-weight:800}
+.qty button{font-size:17px;font-weight:800;color:var(--emerald2)}
+.remove{color:var(--red);font-size:13px;font-weight:800;margin-top:7px}
+.cart-foot{padding:20px;border-top:1px solid var(--line)}
+.promo{display:flex;gap:9px;margin-bottom:15px}
+.promo input{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:11px 15px;outline:none}
+.promo button{background:var(--ink);color:#fff;font-weight:800;padding:0 20px;border-radius:12px}
+.totals div{display:flex;justify-content:space-between;padding:4px 0;font-size:15px}
+.totals .grand{font-size:19px;font-weight:800;border-top:1.5px dashed var(--line);margin-top:9px;padding-top:12px}
+.checkout-btn{width:100%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#3d2c00;font-weight:800;font-size:17px;padding:16px;border-radius:14px;margin-top:14px}
+.cart-empty{text-align:center;color:var(--muted);padding:70px 20px;font-weight:700;font-size:16px}
+.modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:18px;background:rgba(5,25,19,.6)}
+.modal.open{display:grid}
+.modal-box{background:#fff;border-radius:24px;max-width:880px;width:100%;max-height:92dvh;overflow-y:auto;position:relative}
+.modal-box .x{position:absolute;top:16px;inset-inline-end:16px;z-index:3}
+.pd{display:grid;grid-template-columns:1fr 1fr}
+.pd img.main{width:100%;height:100%;min-height:420px;object-fit:cover}
+.pd-info{padding:34px}
+.pd-info h2{font-size:26px;margin:6px 0 10px}
+.pd-info .desc{color:var(--muted);margin:14px 0 20px}
+.pd .price-now{font-size:30px}
+.pd-actions{display:flex;gap:12px;margin-top:22px;align-items:center}
+.pd-actions .add-btn{flex:1;margin:0;padding:15px}
+.checkout-box{max-width:620px;padding:34px}
+.checkout-box h2{margin-bottom:20px}
+.field{margin-bottom:15px}
+.field label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
+.field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;font-size:15px;outline:none;background:#fff}
+.field input:focus,.field select:focus{border-color:var(--emerald2)}
+.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay-methods label{border:1.5px solid var(--line);border-radius:13px;padding:13px;font-weight:800;cursor:pointer;display:flex;gap:9px;align-items:center}
+.pay-methods input{accent-color:var(--emerald2)}
+.success{text-align:center;padding:20px 0}
+.success .ok{width:88px;height:88px;border-radius:50%;background:#e3f5ec;color:var(--emerald2);font-size:44px;display:grid;place-items:center;margin:0 auto 18px}
+.toast{position:fixed;bottom:24px;inset-inline-start:50%;transform:translate(50%,90px);background:var(--ink);color:#fff;font-weight:800;padding:14px 28px;border-radius:999px;z-index:120;transition:.35s;box-shadow:var(--shadow-lg)}
+.toast.show{transform:translate(50%,0)}
+@media(max-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}.cat-grid{grid-template-columns:repeat(3,1fr)}.trust{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){
+  .head{flex-wrap:wrap;gap:12px}.search{order:3;flex-basis:100%}
+  .hero-content{padding:34px 24px}.hero{min-height:400px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:13px}
+  .card-img img{height:165px}.card-body{padding:12px}.price-now{font-size:18px}
+  .cat-grid{grid-template-columns:repeat(3,1fr);gap:11px}.cat-card img{height:84px}
+  .reviews{grid-template-columns:1fr}.foot{grid-template-columns:1fr 1fr}
+  .pd{grid-template-columns:1fr}.pd img.main{min-height:280px;height:300px}
+  .newsletter{padding:32px 20px}.newsletter form{flex-direction:column}
+  .banner div{padding:28px 22px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">🔥 تخفيضات الموسم: خصم حتى <b>50%</b> + شحن مجاني للطلبات فوق <b>300 ر.س</b> — كود إضافي <b>ASAD10</b></div>
+
+<header>
+  <div class="wrap head">
+    <a class="logo" href="#">
+      <span class="logo-mark">أ</span>
+      <span><span class="logo-name">دار <span>الأسد</span></span><br><span class="logo-sub">DAR ALASAD STORE</span></span>
+    </a>
+    <form class="search" id="searchForm">
+      <input id="searchInput" type="search" placeholder="ابحث عن عطر، ساعة، سماعات، حقيبة...">
+      <button type="submit">بحث</button>
+    </form>
+    <div class="head-actions">
+      <button class="icon-btn" title="حسابي" onclick="toast('تسجيل الدخول متاح قريبًا في النسخة الكاملة')">👤</button>
+      <button class="icon-btn" title="المفضلة" onclick="toast('أضف منتجاتك المفضلة من بطاقة المنتج')">♡</button>
+      <button class="icon-btn" title="سلة التسوق" onclick="openCart()">🛒<span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+  <nav class="cats"><div class="wrap" id="navCats"></div></nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <img class="bg" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600&q=85&auto=format&fit=crop" alt="تسوق فاخر — امرأة تحمل أكياس تسوق ملونة">
+    <div class="hero-content">
+      <span class="hero-badge">✦ تشكيلة الموسم الجديدة وصلت</span>
+      <h1>فخامة تستحقها،<br>بأسعار <span>لا تُقاوم</span></h1>
+      <p>عطور عالمية وساعات فاخرة وحقائب وإلكترونيات أصلية 100%، توصيل سريع لباب بيتك ودفع آمن وإرجاع مجاني خلال 30 يومًا.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#products">تسوّق الآن ←</a>
+        <a class="btn btn-ghost" href="#categories">اكتشف التصنيفات</a>
+      </div>
+      <div class="countdown">
+        <span>ينتهي العرض خلال:</span>
+        <span class="box"><b id="cdH">12</b><small>ساعة</small></span>
+        <span class="box"><b id="cdM">00</b><small>دقيقة</small></span>
+        <span class="box"><b id="cdS">00</b><small>ثانية</small></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust">
+    <div><span class="ic">🚚</span><span><b>شحن سريع</b><small>توصيل خلال 2–4 أيام</small></span></div>
+    <div><span class="ic">↩️</span><span><b>إرجاع مجاني</b><small>خلال 30 يومًا دون أسئلة</small></span></div>
+    <div><span class="ic">🔒</span><span><b>دفع آمن 100%</b><small>مدى · Apple Pay · تقسيط</small></span></div>
+    <div><span class="ic">🎧</span><span><b>دعم على مدار الساعة</b><small>نرد عليك في أي وقت</small></span></div>
+  </div>
+
+  <section id="categories">
+    <div class="sec-head"><div><h2>تسوّق حسب التصنيف</h2><p>اختر قسمك المفضل واكتشف أحدث المنتجات</p></div></div>
+    <div class="cat-grid" id="catGrid"></div>
+  </section>
+
+  <div class="flash">
+    <b>⚡ عروض خاطفة — خصومات تصل إلى 50% لفترة محدودة</b>
+    <span>استخدم كود <span class="code">ASAD10</span> لخصم إضافي 10%</span>
+  </div>
+
+  <section id="products">
+    <div class="sec-head"><div><h2>منتجات مميزة</h2><p>الأكثر مبيعًا هذا الأسبوع لدى عملائنا</p></div></div>
+    <div class="toolbar">
+      <span class="count" id="resultCount"></span>
+      <select id="sortSelect" aria-label="ترتيب المنتجات">
+        <option value="featured">الترتيب: المميزة</option>
+        <option value="price-asc">السعر: من الأقل</option>
+        <option value="price-desc">السعر: من الأعلى</option>
+        <option value="rating">الأعلى تقييمًا</option>
+        <option value="discount">الأكبر خصمًا</option>
+      </select>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <div class="banner">
+    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&q=85&auto=format&fit=crop" alt="متجر فاخر بإضاءة دافئة" loading="lazy">
+    <div>
+      <h2>تجربة تسوق تليق بك</h2>
+      <p>منتجات مختارة بعناية من أفضل العلامات العالمية، مع ضمان الأصالة على كل منتج وتغليف هدايا فاخر مجانًا.</p>
+      <a class="btn btn-gold" href="#products">ابدأ التسوق</a>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><div><h2>ماذا يقول عملاؤنا؟</h2><p>تقييم 4.9 من أكثر من 12,000 عميل</p></div></div>
+    <div class="reviews">
+      <div class="review"><div class="stars">★★★★★</div><p>طلبت عطرًا ووصلني خلال يومين بتغليف فخم كأنه هدية. السعر أقل من السوق والمنتج أصلي، صار متجري الأول.</p><div class="who"><span class="avatar">س</span><span><b>سارة العتيبي</b><br><small>✓ عملية شراء موثقة — الرياض</small></span></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>الساعة أجمل على الطبيعة من الصور. الدعم رد عليّ بسرعة وساعدني أختار المقاس المناسب. تجربة راقية من البداية للنهاية.</p><div class="who"><span class="avatar">م</span><span><b>محمد الشهري</b><br><small>✓ عملية شراء موثقة — جدة</small></span></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>اشتريت حقيبة هدية لأمي، وصلت مع بطاقة إهداء وتغليف ذهبي. الإرجاع كان سهلًا لما غيّرت اللون. أنصح فيهم بقوة.</p><div class="who"><span class="avatar">ن</span><span><b>نورة القحطاني</b><br><small>✓ عملية شراء موثقة — الدمام</small></span></div></div>
+    </div>
+  </section>
+
+  <div class="newsletter">
+    <h2>انضم لنادي دار الأسد 👑</h2>
+    <p>اشترك ليصلك جديد المنتجات والعروض الحصرية قبل الجميع، واحصل على خصم 15% على أول طلب.</p>
+    <form id="newsForm">
+      <input type="email" required placeholder="بريدك الإلكتروني">
+      <button class="btn btn-gold" type="submit">اشترك الآن</button>
+    </form>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <h3>دار الأسد</h3>
+      <p>متجرك الفاخر للعطور والساعات والحقائب والإلكترونيات الأصلية، بخدمة تليق بك منذ اليوم الأول.</p>
+      <div class="pay"><span>مدى</span><span>VISA</span><span>Mastercard</span><span>Apple Pay</span><span>تابي</span><span>تمارا</span></div>
+    </div>
+    <div><h3>تسوّق</h3><a href="#products">كل المنتجات</a><a href="#categories">التصنيفات</a><a href="#products">العروض</a><a href="#products">وصل حديثًا</a></div>
+    <div><h3>خدمة العملاء</h3><a href="#">تتبع الطلب</a><a href="#">الشحن والتوصيل</a><a href="#">الإرجاع والاستبدال</a><a href="#">الأسئلة الشائعة</a></div>
+    <div><h3>تواصل معنا</h3><a href="#">واتساب: ‎+966 55 000 0000</a><a href="#">البريد: care@daralasad.sa</a><a href="#">الرياض، السعودية</a></div>
+  </div>
+  <div class="copy">© 2026 دار الأسد — جميع الحقوق محفوظة · منتجات العرض تجريبية لأغراض التصميم</div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<aside class="drawer" id="cartDrawer" aria-label="سلة التسوق">
+  <div class="drawer-head"><h3>🛒 سلة التسوق <span id="cartHeadCount"></span></h3><button class="x" onclick="closeAll()">✕</button></div>
+  <div class="ship-bar" id="shipBar"></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot">
+    <div class="promo"><input id="promoInput" placeholder="كود الخصم (جرّب ASAD10)"><button onclick="applyPromo()">تطبيق</button></div>
+    <div class="totals" id="totals"></div>
+    <button class="checkout-btn" onclick="openCheckout()">إتمام الطلب ←</button>
+  </div>
+</aside>
+
+<div class="modal" id="productModal"><div class="modal-box" id="productBox"></div></div>
+
+<div class="modal" id="checkoutModal">
+  <div class="modal-box checkout-box">
+    <button class="x" onclick="closeAll()">✕</button>
+    <div id="checkoutBody">
+      <h2>إتمام الطلب</h2>
+      <form id="checkoutForm">
+        <div class="field"><label>الاسم الكامل</label><input required placeholder="مثال: محمد الأسد"></div>
+        <div class="field"><label>رقم الجوال</label><input required type="tel" placeholder="05xxxxxxxx" pattern="[0-9+ ]{9,15}"></div>
+        <div class="field"><label>المدينة</label>
+          <select required><option value="">اختر المدينة</option><option>الرياض</option><option>جدة</option><option>الدمام</option><option>مكة المكرمة</option><option>المدينة المنورة</option><option>أخرى</option></select>
+        </div>
+        <div class="field"><label>العنوان</label><input required placeholder="الحي، الشارع، رقم المبنى"></div>
+        <div class="field"><label>طريقة الدفع</label>
+          <div class="pay-methods">
+            <label><input type="radio" name="pay" checked> 💳 مدى / بطاقة</label>
+            <label><input type="radio" name="pay"> Apple Pay</label>
+            <label><input type="radio" name="pay"> 📆 تقسيط تابي/تمارا</label>
+            <label><input type="radio" name="pay"> 💵 عند الاستلام</label>
+          </div>
+        </div>
+        <div class="totals" id="checkoutTotals"></div>
+        <button class="checkout-btn" type="submit">تأكيد الطلب</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const IMG = id => `https://images.unsplash.com/photo-${id}?w=900&q=80&auto=format&fit=crop`;
+const CATEGORIES = [
+  {id:'all', name:'الكل', img:'1441986300917-64674bd600d8', alt:'متجر فاخر'},
+  {id:'perfumes', name:'العطور', img:'1541643600914-78b084683601', alt:'زجاجة عطر فاخرة'},
+  {id:'watches', name:'الساعات', img:'1523275335684-37898b6baf30', alt:'ساعة يد أنيقة'},
+  {id:'bags', name:'الحقائب', img:'1548036328-c9fa89d128fa', alt:'حقيبة يد جلدية'},
+  {id:'shoes', name:'الأحذية', img:'1542291026-7eec264c27ff', alt:'حذاء رياضي أحمر'},
+  {id:'electronics', name:'الإلكترونيات', img:'1505740420928-5e560c06d30e', alt:'سماعات رأس'},
+  {id:'beauty', name:'العناية والجمال', img:'1596462502278-27bfdc403348', alt:'منتجات مكياج وعناية'}
+];
+const PRODUCTS = [
+  {id:1, name:'عطر فرنسي فاخر — 100 مل', cat:'perfumes', price:349, old:499, rating:4.9, reviews:2314, badge:'hot', img:'1541643600914-78b084683601', alt:'زجاجة عطر العود الملكي الفاخرة', desc:'عطر فرنسي أيقوني بنفحات الياسمين والورد والفانيليا، ثبات يدوم أكثر من 12 ساعة وفوحان يلفت الأنظار.'},
+  {id:2, name:'ساعة عصرية بحزام أبيض أنيق', cat:'watches', price:599, old:899, rating:4.8, reviews:1876, badge:'off', img:'1523275335684-37898b6baf30', alt:'ساعة يد كلاسيكية بحزام جلد', desc:'تصميم اسكندنافي نظيف بمينا أبيض وحزام مريح، مقاومة للماء وتناسب كل الإطلالات.'},
+  {id:3, name:'سماعات لاسلكية بعزل ضوضاء', cat:'electronics', price:449, old:649, rating:4.9, reviews:3421, badge:'hot', img:'1505740420928-5e560c06d30e', alt:'سماعات رأس لاسلكية سوداء', desc:'عزل ضوضاء نشط وبطارية 40 ساعة وصوت نقي بتفاصيل مذهلة، مع بلوتوث 5.3 وشحن سريع.'},
+  {id:4, name:'حقيبة يد إيطالية فاخرة', cat:'bags', price:789, old:1150, rating:4.9, reviews:964, badge:'off', img:'1548036328-c9fa89d128fa', alt:'حقيبة يد جلدية بنية فاخرة', desc:'جلد طبيعي 100% بحياكة يدوية وبطانة ساتان، تتسع لكل احتياجاتك اليومية بأناقة.'},
+  {id:5, name:'حذاء رياضي عالمي — إصدار محدود', cat:'shoes', price:529, old:749, rating:4.7, reviews:2210, badge:'hot', img:'1542291026-7eec264c27ff', alt:'حذاء رياضي أحمر إصدار محدود', desc:'نعل هوائي مريح وخامة خفيفة تتنفس، تصميم جريء يخطف الأنظار في كل خطوة.'},
+  {id:6, name:'نظارة شمسية بإطار ذهبي', cat:'beauty', price:289, old:420, rating:4.6, reviews:743, badge:'new', img:'1572635196237-14b3f281503f', alt:'نظارة شمسية بإطار ذهبي', desc:'عدسات مستقطبة بحماية UV400 وإطار معدني خفيف بلمعة ذهبية فاخرة.'},
+  {id:7, name:'سيروم فيتامين C للعناية بالبشرة', cat:'beauty', price:179, old:259, rating:4.8, reviews:4102, badge:'hot', img:'1620916566398-39f1143ab7be', alt:'زجاجة سيروم عناية بالبشرة', desc:'تركيبة مركزة تمنح بشرتك إشراقة موحدة خلال أسبوعين، مناسب لجميع أنواع البشرة.'},
+  {id:8, name:'ساعة ذكية بشاشة أموليد', cat:'electronics', price:899, old:1299, rating:4.8, reviews:1987, badge:'off', img:'1546868871-7041f2a55e12', alt:'ساعة ذكية بشاشة مضيئة', desc:'تتبع صحي ورياضي متكامل، مكالمات بلوتوث، وبطارية تدوم 14 يومًا بشحنة واحدة.'},
+  {id:9, name:'كاميرا احترافية بعدسة 50مم', cat:'electronics', price:2499, old:3199, rating:4.9, reviews:654, badge:'new', img:'1526170375885-4d8ecf77b99f', alt:'كاميرا احترافية بعدسة كبيرة', desc:'مستشعر كامل الإطار وفيديو 4K وتركيز تلقائي فائق السرعة لصور بمستوى السينما.'},
+  {id:10, name:'عطر الورد الفرنسي — 75 مل', cat:'perfumes', price:279, old:399, rating:4.7, reviews:1523, badge:'off', img:'1594035910387-fea47794261f', alt:'زجاجة عطر مسك أبيض وردية', desc:'ورد أحمر فاخر مع لمسات عنبر دافئة، عطر مسائي أنيق يدوم طوال اليوم.'},
+  {id:11, name:'محفظة جلد طبيعي فاخرة', cat:'bags', price:199, old:299, rating:4.6, reviews:892, badge:'new', img:'1627123424574-724758594e93', alt:'محفظة جلدية بنية', desc:'جلد بقري طبيعي بجيوب متعددة وحماية RFID لبطاقاتك، تصميم نحيف يناسب الجيب.'},
+  {id:12, name:'سماعات أذن لاسلكية صغيرة', cat:'electronics', price:329, old:479, rating:4.7, reviews:2876, badge:'off', img:'1590658268037-6bf12165a8df', alt:'سماعات أذن لاسلكية في علبتها', desc:'صوت محيطي غامر ومقاومة للماء والعرق، علبة شحن أنيقة ببطارية إضافية 24 ساعة.'},
+  {id:13, name:'حذاء أبيض كلاسيكي', cat:'shoes', price:399, old:549, rating:4.8, reviews:1345, badge:'hot', img:'1549298916-b41d501d3772', alt:'حذاء أبيض كلاسيكي أنيق', desc:'جلد أبيض نقي ونعل مريح طوال اليوم، القطعة الأساسية التي تناسب كل إطلالاتك.'},
+  {id:14, name:'حقيبة كتف عصرية', cat:'bags', price:459, old:680, rating:4.7, reviews:711, badge:'off', img:'1584917865442-de89df76afd3', alt:'حقيبة كتف نسائية عصرية', desc:'تصميم عملي أنيق بسلسلة ذهبية وحجم مثالي لليوم كله، خامة مقاومة للخدش.'},
+  {id:15, name:'ساعة فاخرة بمينا أسود', cat:'watches', price:1299, old:1899, rating:5.0, reviews:432, badge:'hot', img:'1524805444758-089113d48a6d', alt:'ساعة فاخرة بمينا أسود', desc:'هيكل ستانلس مصقول ومينا أسود عميق، حركة أوتوماتيكية سويسرية وضمان 5 سنوات.'},
+  {id:16, name:'أحمر شفاه مخملي ثابت', cat:'beauty', price:129, old:189, rating:4.6, reviews:3210, badge:'new', img:'1586495777744-4413f21062fa', alt:'أحمر شفاه مخملي', desc:'لون غني مخملي يدوم 8 ساعات دون أن يجفف الشفاه، بزيوت مغذية وفيتامين E.'},
+  {id:17, name:'لوحة مفاتيح ميكانيكية مضيئة', cat:'electronics', price:379, old:529, rating:4.8, reviews:1120, badge:'off', img:'1587829741301-dc798b83add3', alt:'لوحة مفاتيح ميكانيكية مضيئة', desc:'مفاتيح ميكانيكية سريعة الاستجابة وإضاءة RGB قابلة للتخصيص، هيكل ألمنيوم متين.'},
+  {id:18, name:'مجموعة العناية الفاخرة بالبشرة', cat:'beauty', price:499, old:720, rating:4.9, reviews:987, badge:'hot', img:'1556228720-195a672e8a03', alt:'منتجات عناية فاخرة بالبشرة', desc:'روتين متكامل من 4 خطوات بمكونات طبيعية فاخرة لبشرة مشرقة وصحية كل يوم.'}
+];
+
+let activeCat = 'all', query = '', sortBy = 'featured';
+let cart = [], promoApplied = false;
+
+const fmt = n => n.toLocaleString('ar-SA') + ' ر.س';
+const catName = id => (CATEGORIES.find(c=>c.id===id)||{}).name || '';
+const stars = r => '★★★★★'.slice(0, Math.round(r)) + '☆☆☆☆☆'.slice(0, 5-Math.round(r));
+
+function renderNav(){
+  document.getElementById('navCats').innerHTML = CATEGORIES.map(c =>
+    `<button class="${c.id===activeCat?'active':''}" onclick="setCat('${c.id}')">${c.name}</button>`).join('');
+  document.getElementById('catGrid').innerHTML = CATEGORIES.filter(c=>c.id!=='all').map(c =>
+    `<button class="cat-card" onclick="setCat('${c.id}');document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+       <img src="${IMG(c.img)}" alt="${c.alt}" loading="lazy"><span>${c.name}</span></button>`).join('');
+}
+function setCat(id){ activeCat = id; renderNav(); renderProducts(); }
+
+function visibleProducts(){
+  let list = PRODUCTS.filter(p => (activeCat==='all' || p.cat===activeCat) &&
+    (p.name.includes(query) || catName(p.cat).includes(query)));
+  if(sortBy==='price-asc') list.sort((a,b)=>a.price-b.price);
+  if(sortBy==='price-desc') list.sort((a,b)=>b.price-a.price);
+  if(sortBy==='rating') list.sort((a,b)=>b.rating-a.rating);
+  if(sortBy==='discount') list.sort((a,b)=>(1-b.price/b.old)-(1-a.price/a.old));
+  return list;
+}
+function badgeHtml(p){
+  const off = Math.round((1-p.price/p.old)*100);
+  if(p.badge==='hot') return '<span class="badge hot">الأكثر مبيعًا</span>';
+  if(p.badge==='new') return '<span class="badge new">جديد</span>';
+  return `<span class="badge off">خصم ${off}%</span>`;
+}
+function renderProducts(){
+  const list = visibleProducts();
+  document.getElementById('resultCount').textContent = `عرض ${list.length} منتجًا` + (activeCat!=='all' ? ` في ${catName(activeCat)}` : '');
+  document.getElementById('productGrid').innerHTML = list.length ? list.map(p => `
+    <article class="card">
+      <div class="card-img" onclick="openProduct(${p.id})">
+        <img src="${IMG(p.img)}" alt="${p.alt}" loading="lazy">${badgeHtml(p)}
+      </div>
+      <div class="card-body">
+        <span class="card-cat">${catName(p.cat)}</span>
+        <h3 class="card-name" onclick="openProduct(${p.id})">${p.name}</h3>
+        <div class="stars">${stars(p.rating)} <small>${p.rating} (${p.reviews.toLocaleString('ar-SA')})</small></div>
+        <div class="price-row"><span class="price price-now">${fmt(p.price)}</span><span class="price-old">${fmt(p.old)}</span></div>
+        <span class="ship-free">${p.price>=300?'✓ شحن مجاني':'شحن 29 ر.س — مجاني فوق 300'}</span>
+        <button class="add-btn" onclick="addToCart(${p.id},1)">أضف إلى السلة 🛒</button>
+      </div>
+    </article>`).join('')
+    : '<div class="empty">لا توجد منتجات مطابقة لبحثك — جرّب كلمة أخرى</div>';
+}
+
+function openProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  document.getElementById('productBox').innerHTML = `
+    <button class="x" onclick="closeAll()">✕</button>
+    <div class="pd">
+      <img class="main" src="${IMG(p.img)}" alt="${p.alt}">
+      <div class="pd-info">
+        <span class="card-cat">${catName(p.cat)}</span>
+        <h2>${p.name}</h2>
+        <div class="stars">${stars(p.rating)} <small>${p.rating} · ${p.reviews.toLocaleString('ar-SA')} تقييم</small></div>
+        <p class="desc">${p.desc}</p>
+        <div class="price-row"><span class="price price-now">${fmt(p.price)}</span><span class="price-old">${fmt(p.old)}</span>
+        <span class="badge off" style="position:static">وفّر ${Math.round((1-p.price/p.old)*100)}%</span></div>
+        <p class="ship-free" style="margin-top:10px">✓ منتج أصلي 100% · إرجاع مجاني 30 يومًا · ضمان سنتين</p>
+        <div class="pd-actions">
+          <span class="qty"><button onclick="pdQtyChange(-1)">−</button><span id="pdQty">1</span><button onclick="pdQtyChange(1)">+</button></span>
+          <button class="add-btn" onclick="addToCart(${p.id}, parseInt(document.getElementById('pdQty').textContent)); closeAll(); openCart()">أضف إلى السلة 🛒</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('productModal').classList.add('open');
+}
+function pdQtyChange(d){
+  const el = document.getElementById('pdQty');
+  el.textContent = Math.max(1, parseInt(el.textContent)+d);
+}
+
+function addToCart(id, qty){
+  const item = cart.find(i=>i.id===id);
+  if(item) item.qty += qty; else cart.push({id, qty});
+  renderCart();
+  toast('تمت الإضافة إلى السلة ✓');
+}
+function changeQty(id, d){
+  const item = cart.find(i=>i.id===id);
+  item.qty += d;
+  if(item.qty<=0) cart = cart.filter(i=>i.id!==id);
+  renderCart();
+}
+function removeItem(id){ cart = cart.filter(i=>i.id!==id); renderCart(); }
+function cartTotals(){
+  const subtotal = cart.reduce((s,i)=> s + PRODUCTS.find(p=>p.id===i.id).price*i.qty, 0);
+  const discount = promoApplied ? Math.round(subtotal*0.10) : 0;
+  const shipping = subtotal===0 ? 0 : (subtotal-discount>=300 ? 0 : 29);
+  return {subtotal, discount, shipping, total: subtotal-discount+shipping};
+}
+function totalsHtml(){
+  const t = cartTotals();
+  return `<div><span>المجموع الفرعي</span><b>${fmt(t.subtotal)}</b></div>
+    ${t.discount?`<div style="color:var(--emerald2)"><span>خصم كود ASAD10 (10%)</span><b>−${fmt(t.discount)}</b></div>`:''}
+    <div><span>الشحن</span><b>${t.shipping===0?'مجاني 🎉':fmt(t.shipping)}</b></div>
+    <div class="grand"><span>الإجمالي</span><span>${fmt(t.total)}</span></div>`;
+}
+function renderCart(){
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartHeadCount').textContent = count ? `(${count})` : '';
+  const t = cartTotals();
+  const remain = Math.max(0, 300-(t.subtotal-t.discount));
+  document.getElementById('shipBar').innerHTML = cart.length
+    ? (remain>0 ? `أضف منتجات بقيمة <b>${fmt(remain)}</b> لتحصل على <b>شحن مجاني</b>`
+                : '🎉 مبروك! حصلت على <b>شحن مجاني</b>')
+      + `<div class="track"><div class="fill" style="width:${Math.min(100,(t.subtotal-t.discount)/300*100)}%"></div></div>`
+    : 'شحن مجاني للطلبات فوق 300 ر.س';
+  document.getElementById('cartItems').innerHTML = cart.length ? cart.map(i=>{
+    const p = PRODUCTS.find(x=>x.id===i.id);
+    return `<div class="cart-item">
+      <img src="${IMG(p.img)}" alt="${p.alt}" loading="lazy">
+      <div style="flex:1"><h4>${p.name}</h4>
+        <span class="price" style="color:var(--emerald)">${fmt(p.price)}</span><br>
+        <span class="qty"><button onclick="changeQty(${p.id},-1)">−</button>${i.qty}<button onclick="changeQty(${p.id},1)">+</button></span>
+        <button class="remove" onclick="removeItem(${p.id})">حذف</button>
+      </div><b>${fmt(p.price*i.qty)}</b></div>`;
+  }).join('') : '<div class="cart-empty">🛒<br>سلتك فارغة<br>ابدأ التسوق واكتشف عروضنا</div>';
+  document.getElementById('totals').innerHTML = totalsHtml();
+  document.getElementById('cartFoot').style.display = cart.length ? '' : 'none';
+}
+function applyPromo(){
+  const code = document.getElementById('promoInput').value.trim().toUpperCase();
+  if(code==='ASAD10'){ promoApplied = true; renderCart(); toast('طُبّق خصم 10% بنجاح 🎉'); }
+  else toast('كود الخصم غير صحيح');
+}
+function openCart(){ document.getElementById('overlay').classList.add('open'); document.getElementById('cartDrawer').classList.add('open'); }
+function openCheckout(){
+  if(!cart.length) return;
+  closeAll();
+  document.getElementById('checkoutTotals').innerHTML = totalsHtml();
+  document.getElementById('checkoutModal').classList.add('open');
+}
+function closeAll(){
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'));
+}
+let toastTimer;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>el.classList.remove('show'), 2600);
+}
+
+document.getElementById('searchInput').addEventListener('input', e=>{
+  query = e.target.value.trim(); renderProducts();
+});
+document.getElementById('searchForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('sortSelect').addEventListener('change', e=>{ sortBy = e.target.value; renderProducts(); });
+document.getElementById('newsForm').addEventListener('submit', e=>{
+  e.preventDefault(); e.target.reset();
+  toast('أهلًا بك في نادي دار الأسد 👑 خصمك 15% في طريقه لبريدك');
+});
+document.getElementById('checkoutForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const orderNo = 'DA-' + Math.floor(100000 + Math.random()*900000);
+  const total = fmt(cartTotals().total);
+  document.getElementById('checkoutBody').innerHTML = `
+    <div class="success">
+      <div class="ok">✓</div>
+      <h2>تم استلام طلبك بنجاح!</h2>
+      <p style="color:var(--muted);margin:12px 0">رقم الطلب: <b style="color:var(--ink)">${orderNo}</b><br>
+      الإجمالي: <b style="color:var(--emerald)">${total}</b><br>
+      سيصلك تأكيد عبر الجوال، والتوصيل خلال 2–4 أيام عمل.</p>
+      <button class="btn btn-gold" onclick="location.reload()">متابعة التسوق</button>
+    </div>`;
+  cart = []; promoApplied = false; renderCart();
+});
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click', e=>{ if(e.target===m) closeAll(); }));
+
+const end = Date.now() + 12*3600*1000;
+setInterval(()=>{
+  let s = Math.max(0, Math.floor((end-Date.now())/1000));
+  document.getElementById('cdH').textContent = String(Math.floor(s/3600)).padStart(2,'0');
+  document.getElementById('cdM').textContent = String(Math.floor(s%3600/60)).padStart(2,'0');
+  document.getElementById('cdS').textContent = String(s%60).padStart(2,'0');
+},1000);
+
+renderNav(); renderProducts(); renderCart();
+</script>
+</body>
+</html>
